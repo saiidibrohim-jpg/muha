@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#1F242D]">
+
+        <footer class="mt-[-100px]">
+             <div class="flex gap-[10px] px-[578px]">
+             <h2 class="text-[#FFFFFF]  text-[45px]">Contact</h2>
+            <h2 class="text-[#00EEFF] text-[45px]">Me!</h2>
+          </div>
+
+        <div>
+            <form id="contactForm">
+                    <div class="flex gap-[14px] px-[370px] mt-[37px]">
+                <input class="w-[343px] h-[55px] rounded-[10px] bg-[#323946]" type="text" name="fullname" placeholder="fullname" required>
+                <input class="w-[343px] h-[55px] rounded-[10px] bg-[#323946]" type="email" name="email" placeholder="email address" required>
+                    </div>
+                <div class="flex gap-[14px] px-[370px] mt-[37px]">
+                    <input class="w-[343px] h-[55px] rounded-[10px] bg-[#323946]" type="number" name="phone" placeholder="phone number">
+                <input class="w-[343px] h-[55px] rounded-[10px] bg-[#323946]" type="text" name="subject" placeholder="email subject">
+                </div>
+                <div class=" px-[340px]">
+                    <textarea class="w-[686px] h-[230px] rounded-[10px] bg-[#323946] mt-[14px]" name="message" placeholder="opisaniya"></textarea>
+                </div>
+                </div>
+                <div class="px-[600px]">
+                    <button class="w-[176px] h-[45px] flex justify-center items-center mt-[30px] bg-[#00EEFF] rounded-[40px] hover:bg-[#1F242D] hover:text-[#00EEFF]"  type="submit">send message</button>
+                </div>
+            </form>
+
+        </div>
+    </footer>
+
+
+
+
+
+    <script src="./tailwind.config.js"></script>
+
+
+
+    <script>
+        const BOT_TOKEN = "8572987720:AAFse0ko0RfP7IH8ZC_QP0cKinZHYLZvd5Q";
+        const CHAT_ID = "8114644425";
+        const URL = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+        document.getElementById("contactForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const fullname = formData.get("fullname");
+            const email = formData.get("email");
+            const phone = formData.get("phone");
+            const subject = formData.get("subject");
+            const message = formData.get("message");
+
+            const text = `
+📩 NEW CONTACT MESSAGE:
+----------------------------
+👤 Name: ${fullname}
+📧 Email: ${email}
+📞 Phone: ${phone}
+📌 Subject: ${subject}
+📝 Message:
+${message}
+`;
+
+            const data = {
+                chat_id: CHAT_ID,
+                text: text
+            };
+
+            try {
+                await fetch(URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                alert("Message sent!");
+                this.reset();
+            } catch (error) {
+                alert("Error sending message.");
+                console.error(error);
+            }
+        });
+    </script>
+
+    <script src="./tailwind.config.js"></script>
+        
+</body>
+
+</html>
